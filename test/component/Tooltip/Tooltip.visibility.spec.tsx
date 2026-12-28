@@ -1629,8 +1629,10 @@ describe('Tooltip visibility', () => {
 
         showTooltip(container, composedChartMouseHoverTooltipSelector);
 
+        // PageData shares amt=2400 across all rows (a vertical line at x=395);
+        // showTooltip's clientY=200 sits closest to index 1 (pv=4567).
         expectLastCalledWith(spy, {
-          activeIndex: '0',
+          activeIndex: '1',
           isActive: true,
         });
         expect(spy).toHaveBeenCalledTimes(4);
@@ -1644,12 +1646,12 @@ describe('Tooltip visibility', () => {
         showTooltip(container, composedChartMouseHoverTooltipSelector);
 
         expectTooltipPayload(container, '2400', [
-          '1 : 400',
-          '2 : 2400',
+          '1 : 300',
+          '2 : 4567',
           '3 : 2400',
-          '5 : 2400',
+          '5 : 4567',
           'stature : 2400cm',
-          'weight : 400kg',
+          'weight : 300kg',
         ]);
       });
     });
@@ -1676,7 +1678,7 @@ describe('Tooltip visibility', () => {
 
         showTooltip(container, composedChartMouseHoverTooltipSelector);
 
-        expectTooltipPayload(container, '2400', ['5 : 2400']);
+        expectTooltipPayload(container, '2400', ['5 : 4567']);
       });
     });
   });
